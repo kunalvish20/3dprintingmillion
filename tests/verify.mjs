@@ -27,6 +27,14 @@ try {
   assert.equal(await page.locator('.sw5-faq details[open]').count(),1);
   for (const endpoint of ['/sitemap.xml','/sitemap.txt','/robots.txt','/llms.txt']) assert.equal((await page.request.get(base+endpoint)).status(),200,endpoint);
   assert.match(await (await page.request.get(base+'/sitemap.txt')).text(),/\/future-prod/);
+  const sitemapText = await (await page.request.get(base+'/sitemap.txt')).text();
+  for (const path of ['/privacy-policy','/terms-and-conditions','/refund-policy','/contact']) {
+    assert.ok(sitemapText.includes(path), `missing sitemap entry: ${path}`);
+    await page.goto(base+path, {waitUntil:'domcontentloaded'});
+    assert.equal((await page.locator('h1').count()), 1, path);
+    assert.ok((await page.locator('main').innerText()).includes('3dprintingmillinaire@gmail.com'), path);
+    assert.equal(await page.locator('.legal-links a').count(), 4, path);
+  }
   await page.goto(base+'/workshop'); assert.equal(new URL(page.url()).pathname,'/');
   await page.goto(base+'/future-prod'); assert.match(await page.locator('h1').innerText(),/Turn Your Ideas Into Reality/);
   await page.locator('.hp-hero .hp-btn').first().click();

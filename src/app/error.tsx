@@ -25,7 +25,7 @@ export default function GlobalError({
           <button
             type="button"
             onClick={() => reset()}
-            className="w-full sm:w-auto rounded-lg bg-[#6F00FF] hover:bg-[#5900D6] px-6 py-3.5 text-sm font-semibold text-white transition-colors cursor-pointer"
+            className="w-full sm:w-auto rounded-lg bg-[#C9932F] hover:bg-[#AD7723] px-6 py-3.5 text-sm font-semibold text-[#1D1B16] transition-colors cursor-pointer"
           >
             Try Again
           </button>
