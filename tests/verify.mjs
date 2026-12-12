@@ -7,6 +7,9 @@ try {
   const errors=[]; page.on('pageerror', error=>errors.push(error.message));
   await page.goto(base, {waitUntil:'domcontentloaded'});
   assert.match(await page.locator('h1').innerText(), /3D Printing Business/);
+  const productImage = page.locator('img[src*="device-products-bb4ace55.webp"]').first();
+  assert.ok(await productImage.count(), 'updated product image is rendered');
+  assert.equal((await page.request.get(base + (await productImage.getAttribute('src')))).status(), 200, 'updated optimized product image loads');
   for (const [selector,count] of [['#opportunities article',4],['#pillars article',5],['#why-now article',4],['#masterclass .sw5-benefits article',6],['#not-for article',4],['#bonuses article',5]]) assert.equal(await page.locator(selector).count(),count,selector);
   for (const width of [320,375,390,600,768,1024,1440,1920]) {
     await page.setViewportSize({width,height:900});

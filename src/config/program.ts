@@ -1,3 +1,4 @@
+import { DEVICE_PRODUCTS_IMAGE } from './assets';
 const httpsUrl = (value: string | undefined) => { try { const url = new URL(value || ''); return url.protocol === 'https:' ? url.href : ''; } catch { return ''; } };
 export const INTRO_VIDEO_URL = httpsUrl(process.env.NEXT_PUBLIC_INTRO_VIDEO_URL);
 
@@ -13,7 +14,7 @@ export const course = {
   opportunities: {
     heading: 'See What You Can Build With 3D Printing', description: 'Unlock four different business opportunities with just one 3D printer. Pick your favourite or explore them all.', cta: 'Explore Your Business Opportunity',
     items: [
-      ['01', 'Your Own D2C Brand', 'D2C & Consumer Products', 'Create your own consumer brand across a variety of product categories.', '/images/device-products.webp'],
+      ['01', 'Your Own D2C Brand', 'D2C & Consumer Products', 'Create your own consumer brand across a variety of product categories.', DEVICE_PRODUCTS_IMAGE],
       ['02', 'Personalized & B2B Corporate Gifting', 'Gifting & Corporate', "Custom products for individuals and big companies, made and delivered with 3D printing.", '/images/audience-entrepreneurs.webp'],
       ['03', 'Contract Manufacturing', 'Print-as-a-Service', "Print-as-a-Service: print other people's products with 3D printing.", '/images/manufacturing-studio.webp'],
       ['04', 'Prototyping & Product Development', 'Engineering & Development', 'The alternative to moulding, and the first step for any company building its own product.', '/images/learning-cad.webp'],

@@ -1,5 +1,7 @@
 'use client';
 
+import { DEVICE_PRODUCTS_IMAGE } from '@/config/assets';
+
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import Link from 'next/link';
@@ -379,7 +381,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
 
             <div className="sw5-d1img-wrap">
               <Image
-                src="/images/device-products.webp"
+                src={DEVICE_PRODUCTS_IMAGE}
                 alt="3D printed products manufactured from home"
                 fill
                 sizes="(max-width: 860px) 100vw, 520px"

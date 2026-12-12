@@ -1,3 +1,4 @@
+import { DEVICE_PRODUCTS_IMAGE } from '@/config/assets';
 export interface StageItem {
   id: string;
   tabLabel: string;
@@ -201,7 +202,7 @@ export const DEVICE_SCREENS = [
     step: '05 · REVIEW',
     title: 'Inspect the finished print',
     subtitle: 'Surface finish & functional test',
-    image: '/images/device-products.webp',
+    image: DEVICE_PRODUCTS_IMAGE,
     badge: 'Final Product',
   },
 ];

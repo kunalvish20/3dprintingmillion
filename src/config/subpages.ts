@@ -1,3 +1,4 @@
+import { DEVICE_PRODUCTS_IMAGE } from './assets';
 export interface SubpageCard {
   tag: string;
   title: string;
@@ -217,7 +218,7 @@ export const SUBPAGES: Record<string, SubpageConfig> = {
       title: 'Strength comes from walls',
       body: 'Adding perimeter wall loops increases part strength far more effectively than 100% infill.',
     },
-    splitImage: '/images/device-products.webp',
+    splitImage: DEVICE_PRODUCTS_IMAGE,
     splitImageAlt: 'Finished 3D printed product prototypes',
     relatedHrefs: ['/resources/material-guide', '/programs/design-cad', '/programs/who-its-for'],
   },
@@ -353,7 +354,7 @@ export const SUBPAGES: Record<string, SubpageConfig> = {
     titleBold: 'for Every Application.',
     subtitle:
       'Compare strength, heat resistance, flexibility, and printability across everyday and engineering-grade 3D printing materials.',
-    heroImage: '/images/device-products.webp',
+    heroImage: DEVICE_PRODUCTS_IMAGE,
     heroImageAlt: '3D printed parts across different materials and finishes',
     highlights: [
       { label: 'Everyday', value: 'PLA & Matte PLA' },
