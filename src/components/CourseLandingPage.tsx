@@ -1,13 +1,17 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import Link from 'next/link';
-import { course, CTA_DESTINATION, CHECKOUT_URL, INTRO_VIDEO_URL } from '@/config/program';
+import { course, INTRO_VIDEO_URL } from '@/config/program';
+import { FACEBOOK_DISCLAIMER } from '@/config/brand';
+import { EnrollmentDialog } from './EnrollmentDialog';
+import { LegalLinks } from './LegalLinks';
+import { trackInitiateCheckout } from './MetaPixel';
 import './workshop.css';
 
 const Cta = ({ children }: { children: string }) => (
-  <a className="sw5-btn" href={CTA_DESTINATION}>{children}<span aria-hidden="true" className="sw5-arrow">↗</span></a>
+  <button className="sw5-btn" type="button" data-enroll>{children}<span aria-hidden="true" className="sw5-arrow">↗</span></button>
 );
 
 const paths = [
@@ -36,8 +40,17 @@ function BonusArt({ index }: { index: number }) {
   return <div className="bonus-art bonus-printer" aria-hidden="true"><svg viewBox="0 0 330 220" fill="none"><defs><linearGradient id="printerFrame" x2="1" y2="1"><stop stopColor="#a7a8a5"/><stop offset="1" stopColor="#4b4c4c"/></linearGradient></defs><ellipse cx="166" cy="206" rx="128" ry="9" fill="#000" opacity=".5"/><path d="M60 180V32H270V180M60 94H270" stroke="url(#printerFrame)" strokeWidth="12" strokeLinejoin="round"/><circle cx="239" cy="23" r="22" fill="#d6a84d"/><circle cx="239" cy="23" r="15" stroke="#f7da8c" strokeWidth="2"/><circle cx="239" cy="23" r="7" fill="#24211a"/><path d="M238 23Q165 49 165 92" stroke="#e8e2d2" strokeWidth="2"/><rect x="146" y="83" width="38" height="40" rx="5" fill="#f4f2ec"/><rect x="154" y="92" width="22" height="20" rx="3" fill="#3a3a35"/><circle cx="165" cy="102" r="4" fill="#65ad8a"/><path d="M151 151h28l6 32h-40z" fill="#d9ad58"/><path d="M151 158h29m-31 8h33m-35 8h36" stroke="#f6dc94"/><rect x="43" y="181" width="244" height="24" rx="5" fill="#e5e4df"/><rect x="231" y="187" width="31" height="11" rx="2" fill="#305c4e"/></svg><span>WORTH<br/>₹30K+</span></div>;
 }
 
-export function CourseLandingPage() {
+export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live' | null }) {
   const headlineWords = course.hero.headline.split(' ');
+  const [enrollmentOpen, setEnrollmentOpen] = useState(false);
+  const closeEnrollment = useCallback(() => setEnrollmentOpen(false), []);
+  const onEnrolClick = (event: MouseEvent<HTMLDivElement>) => {
+    if ((event.target as Element).closest('[data-enroll]')) {
+      event.preventDefault();
+      trackInitiateCheckout();
+      setEnrollmentOpen(true);
+    }
+  };
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const modalRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -59,7 +72,7 @@ export function CourseLandingPage() {
   }, [videoModalOpen]);
 
   return (
-    <div className="sw5" ref={rootRef}>
+    <div className="sw5" ref={rootRef} onClickCapture={onEnrolClick}>
       <a className="sw5-skip" href="#main-content">Skip to content</a>
       {/* Section 01: Announcement Bar */}
       <div className="sw5-bar">
@@ -518,9 +531,6 @@ export function CourseLandingPage() {
                   </div>
                 </div>
 
-                <div className="sw5-offer-price">
-                  {course.pricing.priceNote}
-                </div>
               </div>
 
               <div className="sw5-offer-right">
@@ -534,7 +544,7 @@ export function CourseLandingPage() {
                   ))}
                 </ul>
 
-                <Link className="sw5-btn" href={CHECKOUT_URL}>{course.pricing.cta}<span className="sw5-arrow" aria-hidden="true">↗</span></Link>
+                <Cta>{course.pricing.cta}</Cta>
               </div>
             </div>
 
@@ -581,7 +591,8 @@ export function CourseLandingPage() {
       {/* Section 23: Footer */}
       <footer className="sw5-ft">
         <p>{course.transformation.disclaimer}</p>
-        <nav aria-label="Footer navigation"><Link href="/future-prod">Explore our learning platform</Link><Link href="/programs/learning-journey">Learning journey</Link><Link href="/resources/material-guide">Material guide</Link><a href="#pricing">Enrolment</a></nav><p>© 2026 {course.brand}. All rights reserved.</p>
+        <p className="facebook-disclaimer">{FACEBOOK_DISCLAIMER}</p><LegalLinks />
+        <nav aria-label="Footer navigation"><Link href="/future-prod">Explore our learning platform</Link><Link href="/programs/learning-journey">Learning journey</Link><Link href="/resources/material-guide">Material guide</Link><button type="button" data-enroll>Enrolment</button></nav><p>© 2026 {course.brand}. All rights reserved.</p>
       </footer>
 
       <dialog ref={modalRef} className="sw5-native-dialog" aria-labelledby="founder-video-title" onClose={()=>{setVideoModalOpen(false);triggerRef.current?.focus();}} onClick={event=>{if(event.target===event.currentTarget)setVideoModalOpen(false);}}>
@@ -589,6 +600,7 @@ export function CourseLandingPage() {
         <div className="sw5-modal-player">{videoModalOpen && course.founderStory.videoUrl ? <video src={course.founderStory.videoUrl} controls autoPlay playsInline/> : <div className="sw5-modal-empty"><Image src={course.founderStory.image} alt={course.founderStory.imageAlt} width={720} height={480}/><small>Factory journey video will be available once it is connected.</small></div>}</div>
       </dialog>
       <div className="sw5-mobile-cta"><Cta>Reserve My Seat</Cta></div>
+      <EnrollmentDialog open={enrollmentOpen} onClose={closeEnrollment} mode={paymentMode} />
     </div>
   );
 }

@@ -3,8 +3,8 @@
 ## Local preview
 
 1. Install Node 22, run `npm ci`, copy `.env.example` to `.env.local` and run `npm run dev`.
-2. Landing: http://localhost:3000/ — existing workshop, all sections retained.
-3. Payment: http://localhost:3000/payment — checkout layout and Razorpay payment button.
+2. Landing: http://localhost:3000/ — enrolment buttons open a form for name, Indian mobile number and email, then Razorpay checkout. The learning platform at /future-prod uses the same popup for its call-to-action buttons.
+3. Payment: http://localhost:3000/payment — direct checkout fallback with the same form. The site does not display the course price; Razorpay shows the payable amount before a student confirms payment.
 4. Preview confirmation: http://localhost:3000/thank-you?preview=1 — no keys required, explicitly labeled preview, no Purchase event.
 5. Actual confirmation: http://localhost:3000/thank-you — success only with a verified server-issued signed receipt cookie.
 
@@ -16,7 +16,7 @@ The server creates an INR order, stores a signed HttpOnly order session, verifie
 
 ## Meta Pixel
 
-ID `1114141651676309` is installed once in the root layout. PageView fires on route changes; InitiateCheckout fires on entry to `/payment`. The verified `/thank-you` sends Purchase using actual captured amount in rupees and `INR`, with Razorpay payment ID as eventID. Browser localStorage and in-memory guard reduce repeat Purchase on refresh (not global exactly-once; clearing storage, other devices, ad blockers, browser restrictions may affect attribution). The preview sends no Pixel events on a direct load. No server Conversions API is configured. Set `NEXT_PUBLIC_META_PIXEL_ENABLED=false` to disable. Enable the provided Pixel only after implementing any legally required consent and privacy disclosures; no consent banner is included. Test mode still sends PageView and InitiateCheckout unless disabled. No name/email/phone sent explicitly to Meta by this implementation. Inspect events in Meta Events Manager Test Events and Meta Pixel Helper. Use a separate test pixel or disable the live pixel for test checkout traffic. Verify live Purchase in a controlled transaction only after account activation. Do not test by fabricating a Purchase on preview.
+ID `1114141651676309` is installed once in the root layout. PageView fires on route changes; InitiateCheckout fires when the enrolment popup opens or on entry to `/payment`. The verified `/thank-you` sends Purchase using actual captured amount in rupees and `INR`, with Razorpay payment ID as eventID. Browser localStorage and in-memory guard reduce repeat Purchase on refresh (not global exactly-once; clearing storage, other devices, ad blockers, browser restrictions may affect attribution). The preview sends no Pixel events on a direct load. No server Conversions API is configured. Set `NEXT_PUBLIC_META_PIXEL_ENABLED=false` to disable. Enable the provided Pixel only after implementing any legally required consent and privacy disclosures; no consent banner is included. Test mode still sends PageView and InitiateCheckout unless disabled. No name/email/phone sent explicitly to Meta by this implementation. Inspect events in Meta Events Manager Test Events and Meta Pixel Helper. Use a separate test pixel or disable the live pixel for test checkout traffic. Verify live Purchase in a controlled transaction only after account activation. Do not test by fabricating a Purchase on preview.
 
 Official references: https://razorpay.com/docs/api/orders/create/ and https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps/ .
 

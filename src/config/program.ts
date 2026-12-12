@@ -1,9 +1,5 @@
-import { COURSE_AMOUNT, formatPrice } from './payment';
-export const CTA_DESTINATION = '#pricing';
 const httpsUrl = (value: string | undefined) => { try { const url = new URL(value || ''); return url.protocol === 'https:' ? url.href : ''; } catch { return ''; } };
-export const CHECKOUT_URL = '/payment';
 export const INTRO_VIDEO_URL = httpsUrl(process.env.NEXT_PUBLIC_INTRO_VIDEO_URL);
-export const COURSE_PRICE = formatPrice(COURSE_AMOUNT);
 
 export const course = {
   brand: '3D Printing Millionaire',
@@ -38,7 +34,7 @@ export const course = {
     heading: 'My Journey: From 1 Printer To A ₹2 Crore Brand.',
     description: 'I bought my first 3D printer just for fun. Within a year, we built a ₹2 crore yearly revenue brand, with zero outside funding. Every rupee came from the business itself.',
     points: ['Started with 1 machine, just out of curiosity.', 'Grew to 50 machines in one year.', 'Moved from an 80 sq ft cabin to a 2,500 sq ft building.', 'Built profitable D2C and B2B businesses.'],
-    cta: 'Watch My Factory Journey',
+    cta: 'Watch my Bootstrap journy',
     image: '/images/founder-factory.jpg',
     imageAlt: 'Founder 3D printing factory and print farm operations',
     videoUrl: httpsUrl(process.env.NEXT_PUBLIC_FACTORY_VIDEO_URL),
@@ -118,7 +114,6 @@ export const course = {
       'Business resources and calculators.',
       '5 FREE bonuses.',
     ],
-    priceNote: COURSE_PRICE,
     cta: 'START YOUR 3D PRINTING BUSINESS',
   },
   beginner: { heading: "You Don't Need To Be An Engineer. You Need The Willingness To Build.", description: 'No prior 3D printing, design, or business experience needed. We guide you step by step.', cta: 'Start Your 3D Printing Journey' },

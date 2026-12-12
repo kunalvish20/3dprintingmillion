@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { EnrollmentDialog } from '../EnrollmentDialog';
+import { trackInitiateCheckout } from '../MetaPixel';
 import './homepage.css';
 import { HeroSection } from './HeroSection';
 import { ToolRows, DevicesAndFooterSection } from './DevicesAndFooterSection';
@@ -8,10 +10,21 @@ import { JourneySection } from './JourneySection';
 import { AudienceSection } from './AudienceSection';
 import { DarkShowcaseSection } from './DarkShowcaseSection';
 
-export function HomePage() {
+export function HomePage({ paymentMode }: { paymentMode: 'test' | 'live' | null }) {
   const [activeStage, setActiveStage] = useState(0);
   const [activeAudience, setActiveAudience] = useState(0);
+  const [enrollmentOpen, setEnrollmentOpen] = useState(false);
+  const closeEnrollment = useCallback(() => setEnrollmentOpen(false), []);
   const homepageRef = useRef<HTMLElement>(null);
+  const onCtaClick = (event: MouseEvent<HTMLElement>) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const link = target?.closest<HTMLAnchorElement>('a');
+    if (link && (link.getAttribute('href') === '/' || link.matches('.hp-btn, .hp-stage-cta, .hp-footer-cta, .hp-workshop'))) {
+      event.preventDefault();
+      trackInitiateCheckout();
+      setEnrollmentOpen(true);
+    }
+  };
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -94,7 +107,7 @@ export function HomePage() {
   }, []);
 
   return (
-    <main className="hp" ref={homepageRef}>
+    <main className="hp" ref={homepageRef} onClickCapture={onCtaClick}>
       <HeroSection onSelectStage={setActiveStage} />
 
       <section className="hp-tools" id="tools">
@@ -106,6 +119,7 @@ export function HomePage() {
       <AudienceSection activeAudience={activeAudience} onSelectAudience={setActiveAudience} />
       <DarkShowcaseSection />
       <DevicesAndFooterSection />
+      <EnrollmentDialog open={enrollmentOpen} onClose={closeEnrollment} mode={paymentMode} />
     </main>
   );
 }

@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { Brand } from './HeroSection';
+import { FACEBOOK_DISCLAIMER } from '@/config/brand';
+import { LegalLinks } from '@/components/LegalLinks';
 
 interface SiteFooterProps {
   backToTopHref?: string;
@@ -90,6 +92,8 @@ export function SiteFooter({ backToTopHref = '#top' }: SiteFooterProps) {
             <span className="hp-back-top-arrow" aria-hidden="true">↑</span>
           </a>
         </div>
+        <div className="hp-shell hp-legal-links"><LegalLinks /></div>
+        <p className="hp-shell facebook-disclaimer">{FACEBOOK_DISCLAIMER}</p>
 
         <div className="hp-shell hp-footer-word-wrap" aria-hidden="true">
           <div className="hp-footer-word">3D Printing Millionaire</div>

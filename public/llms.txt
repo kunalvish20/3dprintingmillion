@@ -8,7 +8,7 @@
 - [Business opportunities](/#opportunities): D2C brand, personalized and corporate gifting, contract manufacturing, prototyping and product development.
 - [Five pillars](/#pillars): Machines and materials, product research, product development, customer acquisition and business scaling.
 - [Masterclass inclusions](/#masterclass): Teaching format and support.
-- [Enrolment and pricing](/#pricing): Current enrolment details; price and checkout are subject to availability.
+- [Enrolment](/#pricing): Course details and a registration form leading to secure Razorpay checkout.
 
 ## Programs
 - [Learning journey](/programs/learning-journey)
@@ -23,3 +23,9 @@
 - [Creator stories](/resources/creator-stories)
 
 Business outcomes depend on investment, execution and demand. No income is guaranteed.
+
+## Policies and support
+- [Privacy Policy](/privacy-policy)
+- [Terms & Conditions](/terms-and-conditions)
+- [Refund & Cancellation Policy](/refund-policy)
+- [Contact & Support](/contact)

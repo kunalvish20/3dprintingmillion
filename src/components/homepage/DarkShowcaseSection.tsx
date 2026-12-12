@@ -93,8 +93,8 @@ export function DarkShowcaseSection() {
                     <svg viewBox="0 0 180 110" aria-hidden="true" fill="none">
                       <defs>
                         <linearGradient id="cadFill" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0%" stopColor="#9865FF" stopOpacity="0.28" />
-                          <stop offset="100%" stopColor="#6F00FF" stopOpacity="0.08" />
+                          <stop offset="0%" stopColor="#F4D27E" stopOpacity="0.28" />
+                          <stop offset="100%" stopColor="#C9932F" stopOpacity="0.08" />
                         </linearGradient>
                       </defs>
                       {/* Dimension guides */}
@@ -107,7 +107,7 @@ export function DarkShowcaseSection() {
                           className="hp-cad-wire"
                           d="M42 36L90 18L138 36V76L90 94L42 76V36Z"
                           fill="url(#cadFill)"
-                          stroke="#9865FF"
+                          stroke="#F4D27E"
                           strokeWidth="1.6"
                         />
                         <path d="M42 36L90 54L138 36M90 54V94" stroke="#C7A3FF" strokeWidth="1.4" />
@@ -145,17 +145,17 @@ export function DarkShowcaseSection() {
                       <line x1="24" y1="34" x2="166" y2="34" stroke="#475569" strokeWidth="2" />
                       {/* Nozzle Carriage */}
                       <g className="hp-print-nozzle">
-                        <rect x="82" y="24" width="26" height="16" rx="4" fill="#131628" stroke="#9865FF" strokeWidth="1.4" />
-                        <path d="M90 40h10l-3 8h-4l-3-8z" fill="#9865FF" />
+                        <rect x="82" y="24" width="26" height="16" rx="4" fill="#1D1B16" stroke="#F4D27E" strokeWidth="1.4" />
+                        <path d="M90 40h10l-3 8h-4l-3-8z" fill="#F4D27E" />
                         <circle className="hp-nozzle-glow" cx="95" cy="51" r="4" fill="#E0AF64" />
                       </g>
                       {/* Progressive Staggered Build Layers */}
                       <g className="hp-print-layers" strokeWidth="2.8" strokeLinecap="round">
-                        <line x1="56" y1="90" x2="134" y2="90" stroke="#6F00FF" />
-                        <line x1="59" y1="84" x2="131" y2="84" stroke="#6F00FF" />
-                        <line x1="62" y1="78" x2="128" y2="78" stroke="#8B35FF" />
-                        <line x1="65" y1="72" x2="125" y2="72" stroke="#8B35FF" />
-                        <line x1="68" y1="66" x2="122" y2="66" stroke="#9865FF" />
+                        <line x1="56" y1="90" x2="134" y2="90" stroke="#C9932F" />
+                        <line x1="59" y1="84" x2="131" y2="84" stroke="#C9932F" />
+                        <line x1="62" y1="78" x2="128" y2="78" stroke="#E5B64E" />
+                        <line x1="65" y1="72" x2="125" y2="72" stroke="#E5B64E" />
+                        <line x1="68" y1="66" x2="122" y2="66" stroke="#F4D27E" />
                         <line x1="71" y1="60" x2="119" y2="60" stroke="#E0AF64" />
                       </g>
                     </svg>

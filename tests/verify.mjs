@@ -13,8 +13,12 @@ try {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`overflow at ${width}`);
   }
   await page.setViewportSize({width:390,height:844});
-  await page.locator('.sw5-mobile-cta a').click();
-  assert.equal(new URL(page.url()).hash,'#pricing');
+  await page.locator('.sw5-mobile-cta button').click();
+  assert.ok(await page.getByRole('dialog', {name:/start your 3d printing journey/i}).isVisible());
+  assert.equal(await page.locator('.enroll-dialog input').count(),3);
+  assert.equal(await page.locator('.sw5-offer-price').count(),0);
+  assert.equal(await page.locator('a[href="#pricing"]').count(),0);
+  await page.getByRole('button', {name:'Close enrolment form'}).click();
   await page.locator('#founder-story button').click();
   assert.ok(await page.locator('dialog').isVisible());
   await page.keyboard.press('Escape');
@@ -25,6 +29,11 @@ try {
   assert.match(await (await page.request.get(base+'/sitemap.txt')).text(),/\/future-prod/);
   await page.goto(base+'/workshop'); assert.equal(new URL(page.url()).pathname,'/');
   await page.goto(base+'/future-prod'); assert.match(await page.locator('h1').innerText(),/Turn Your Ideas Into Reality/);
+  await page.locator('.hp-hero .hp-btn').first().click();
+  assert.ok(await page.getByRole('dialog', {name:/start your 3d printing journey/i}).isVisible());
+  await page.getByRole('button', {name:'Close enrolment form'}).click();
   await page.locator('.hp-tabs button').nth(1).click(); assert.match(await page.locator('.hp-stage h3').innerText(),/Design and Model/);
+  await page.goto(base+'/payment'); assert.doesNotMatch(await page.locator('main').innerText(),/₹|Total payable|Pay ₹/);
+  await page.goto(base+'/thank-you?preview=1'); assert.doesNotMatch(await page.locator('main').innerText(),/₹|AMOUNT PAID|EXAMPLE AMOUNT/);
   assert.deepEqual(errors,[]); console.log('Workshop, route, FAQ, modal, sitemap and responsive checks passed.');
 } finally { await browser.close(); }

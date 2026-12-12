@@ -105,8 +105,8 @@ export function HeroSection({ onSelectStage }: HeroSectionProps) {
             <svg viewBox="0 0 260 88" className="hp-path-svg" aria-hidden="true">
               <defs>
                 <linearGradient id="hpPathGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#6F00FF" stopOpacity="0.24" />
-                  <stop offset="100%" stopColor="#6F00FF" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#C9932F" stopOpacity="0.24" />
+                  <stop offset="100%" stopColor="#C9932F" stopOpacity="0" />
                 </linearGradient>
               </defs>
               <path
@@ -118,13 +118,13 @@ export function HeroSection({ onSelectStage }: HeroSectionProps) {
                 className="hp-path-line"
                 d="M12 72 C52 68, 66 44, 96 48 C126 52, 144 26, 178 28 C210 30, 224 14, 248 12"
                 fill="none"
-                stroke="#6F00FF"
+                stroke="#C9932F"
                 strokeWidth="2.5"
                 strokeLinecap="round"
               />
-              <circle cx="12" cy="72" r="3.5" fill="#6F00FF" />
-              <circle cx="96" cy="48" r="3.5" fill="#6F00FF" />
-              <circle cx="178" cy="28" r="3.5" fill="#6F00FF" />
+              <circle cx="12" cy="72" r="3.5" fill="#C9932F" />
+              <circle cx="96" cy="48" r="3.5" fill="#C9932F" />
+              <circle cx="178" cy="28" r="3.5" fill="#C9932F" />
               <circle className="hp-path-pulse" cx="248" cy="12" r="5" fill="#10b981" />
             </svg>
             <div className="hp-path-labels">
@@ -227,7 +227,7 @@ export function HeroSection({ onSelectStage }: HeroSectionProps) {
                         height="44"
                         rx="8"
                         fill="none"
-                        stroke="#6F00FF"
+                        stroke="#C9932F"
                         strokeWidth="1.8"
                         strokeDasharray="4 3"
                       />
@@ -237,8 +237,8 @@ export function HeroSection({ onSelectStage }: HeroSectionProps) {
                         width="60"
                         height="28"
                         rx="4"
-                        fill="#6F00FF18"
-                        stroke="#9865FF"
+                        fill="#C9932F18"
+                        stroke="#F4D27E"
                         strokeWidth="1.5"
                       />
                       <line x1="18" y1="6" x2="102" y2="6" stroke="#E0AF64" strokeWidth="1.2" />

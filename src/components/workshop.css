@@ -1907,3 +1907,15 @@
 .sw5-sofc {display:grid;}.sw5-sofc>div:last-child{min-width:0;overflow-wrap:anywhere;}.sw5-bento-card,.sw5-benefits article,.sw5-pillar .sw5-fc{min-width:0;}.sw5-rate-card{min-width:min(300px,100%);}.sw5-rate-body{min-width:0;}.sw5-intro{width:min(780px,100%);}.sw5-benefits article>div{min-width:0;}.sw5-funding,.sw5-revenue{z-index:2;}.sw5-native-dialog:not([open]){display:none;}.sw5-ft a{color:#d4c5a6;}.sw5-end{scroll-margin-bottom:80px;}.sw5-native-dialog .sw5-modal-empty img{border-radius:8px;}.sw5-btn{overflow-wrap:anywhere;}.sw5-w>div{min-width:0;}
 @media(max-width:600px){.sw5-rate-card{width:100%;padding:14px;}.sw5-kit{max-width:100%;}.sw5-offer-card{padding:20px 14px;}.sw5-platform-link{display:block;margin:4px auto 0;}.sw5-why-summary>div{gap:5px;}.sw5-not-grid small{transform:none;}.sw5-intro-label b{font-size:19px;}.sw5-hero .sw5-btn{width:100%;}.sw5-btn{min-height:48px;}.sw5-modal-head{gap:12px;}.sw5-reason-head{gap:10px;}.sw5-why-card{padding:18px;}.sw5-compare{padding:12px;}.sw5-offer-right .sw5-btn{font-size:15px;}}
 .sw5{font-family:var(--font-poppins,Arial),Arial,sans-serif;}.sw5 h2,.sw5 h3{overflow-wrap:break-word;}
+.sw5-ft nav button{border:0;padding:0;background:none;color:#d4c5a6;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font:inherit;}
+
+/* The readiness section follows the site's charcoal, cream and gold palette. */
+.sw5-notfor{background:radial-gradient(ellipse at 50% 0,#332a1b 0%,#1d1b16 48%)}
+.sw5-warning-tag{background:#e5b64e17;border-color:#e5b64e55;color:#f4d27e}
+.sw5-notfor .sw5-h2>span{color:#f4d27e}
+.sw5-not-grid article{background:#fbf8f10a;border-color:#e5b64e30}
+.sw5-not-grid i{color:#f4d27e;background:#e5b64e20;border-color:#e5b64e55}
+.sw5-not-grid small{color:#f4d27e;border-color:#c9932f}
+.sw5-not-grid p{color:#d1c6b1}
+.sw5-not-cta{background:linear-gradient(110deg,#e5b64e24,#e5b64e0a);border-color:#d2b15b65}
+.sw5-ft .legal-links{display:flex;justify-content:center;gap:8px 20px;flex-wrap:wrap;margin:18px auto}

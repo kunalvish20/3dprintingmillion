@@ -1,0 +1,13 @@
+.enroll-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#090806c9;backdrop-filter:blur(7px)}
+.enroll-dialog.pay-shell{position:relative;width:min(100%,510px);max-height:min(94dvh,760px);overflow-y:auto;min-height:0;padding:32px 36px 28px;border:1px solid #eed6a0;border-radius:24px;background:radial-gradient(ellipse at 95% 0,#f7e7be,transparent 48%),#fffdf8;box-shadow:0 30px 90px #0008;color:#211e17}
+.enroll-close{position:absolute;top:15px;right:16px;width:38px;height:38px;border:1px solid #e6dec9;border-radius:50%;background:#fff;color:#4c4030;font-size:25px;line-height:1;cursor:pointer}
+.enroll-close:hover{background:#f6edda}
+.enroll-close:focus-visible{outline:2px solid #a87829;outline-offset:3px}
+.enroll-mark{display:grid;place-items:center;width:48px;height:48px;margin-bottom:17px;border-radius:13px;background:#211e17;color:#efd08a;font-size:21px;font-weight:800}
+.enroll-dialog h2{margin:8px 35px 8px 0;font-size:clamp(28px,5vw,37px);line-height:1.15;letter-spacing:-.04em;color:#211e17}
+.enroll-intro{color:#70685b;font-size:14px;line-height:1.6}
+.enroll-form .pay-form{margin-top:22px;gap:14px}
+.enroll-form .pay-form input{height:50px}
+.enroll-form .pay-status{margin-top:15px}
+.enroll-form .pay-fine{margin-top:8px}
+@media(max-width:540px){.enroll-overlay{padding:10px;align-items:center}.enroll-dialog.pay-shell{padding:26px 20px 20px;max-height:96dvh;border-radius:18px}.enroll-dialog h2{font-size:28px}}

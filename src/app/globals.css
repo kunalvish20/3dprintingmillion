@@ -1,23 +1,24 @@
  @import "tailwindcss";
 
  :root {
-   --brand-primary: #6F00FF;
-   --brand-primary-hover: #5900D6;
-   --brand-primary-pressed: #4800B5;
-   --brand-primary-light: #9865FF;
-   --brand-primary-soft: #F3EAFF;
+   --brand-primary: #C9932F;
+   --brand-primary-hover: #AD7723;
+   --brand-primary-pressed: #8C631F;
+   --brand-primary-light: #F4D27E;
+   --brand-primary-soft: #FBF8F1;
    --brand-gold: #E0AF64;
    --brand-gold-soft: #F7E8CD;
-   --ink: #131628;
-   --body: #525466;
-   --muted: #6B6D80;
+   --ink: #1D1B16;
+   --body: #5B564B;
+   --muted: #8A8475;
    --cream: #ffffff;
-   --sand: #FAF7FF;
-   --gold: #6F00FF;
-   --gold2: #9865FF;
-   --line: #E8DDF5;
+   --sand: #FBF8F1;
+   --gold: #C9932F;
+   --gold2: #F4D27E;
+   --line: #E8DFCA;
    --black: #0A0A0A
  }
+.facebook-disclaimer{max-width:900px;margin:18px auto 0;font-size:11px;line-height:1.65;text-align:center;opacity:.75}
 
  * {
    box-sizing: border-box
@@ -88,7 +89,7 @@
  }
 
  .dark {
-   background: radial-gradient(90% 70% at 50% 0%, rgba(111, 0, 255, 0.24) 0%, #131628 55%, var(--black) 100%);
+   background: radial-gradient(90% 70% at 50% 0%, rgba(201, 147, 47, 0.24) 0%, #1D1B16 55%, var(--black) 100%);
    color: #fff
  }
 
@@ -189,9 +190,9 @@
    width: min(880px, 100%);
    aspect-ratio: 16/9;
    margin: 0 auto 22px;
-   border: 1px solid rgba(152, 101, 255, 0.28);
+   border: 1px solid rgba(244, 210, 126, 0.28);
    border-radius: 14px;
-   background: #131628;
+   background: #1D1B16;
    display: grid;
    place-items: center;
    color: #ffffffb3;
@@ -208,14 +209,14 @@
    padding: 22px 60px;
    border-radius: 8px;
    text-decoration: none;
-   box-shadow: 0 10px 30px rgba(111, 0, 255, 0.28);
+   box-shadow: 0 10px 30px rgba(201, 147, 47, 0.28);
    transition: background-color .15s, transform .15s, box-shadow .15s
  }
 
  .cta:hover {
    background: var(--brand-primary-hover);
    transform: translateY(-1px);
-   box-shadow: 0 14px 34px rgba(111, 0, 255, 0.36)
+   box-shadow: 0 14px 34px rgba(201, 147, 47, 0.36)
  }
 
  .cta:active {
@@ -261,7 +262,7 @@
 
  .compare-card.after {
    border: 2px solid var(--brand-primary);
-   box-shadow: 0 18px 50px rgba(111, 0, 255, 0.14)
+   box-shadow: 0 18px 50px rgba(201, 147, 47, 0.14)
  }
 
  .compare-card h3 {
@@ -790,7 +791,7 @@
 
  /* Keep the course page's own palette and wordmark while tightening its hierarchy. */
  .dark {
-   background: radial-gradient(90% 70% at 50% 0%, rgba(111, 0, 255, 0.24) 0%, #131628 55%, var(--black) 100%);
+   background: radial-gradient(90% 70% at 50% 0%, rgba(201, 147, 47, 0.24) 0%, #1D1B16 55%, var(--black) 100%);
  }
 
  .announcement {
