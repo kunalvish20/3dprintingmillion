@@ -5,7 +5,15 @@ const browser = await chromium.launch({headless:true, ...(process.env.CHROME_EXE
 try {
   const page = await browser.newPage({reducedMotion:'reduce'});
   const errors=[]; page.on('pageerror', error=>errors.push(error.message));
-  await page.goto(base, {waitUntil:'networkidle'});
+  await page.route('https://cdn.deftform.com/embed.js', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `window.initDeftform = index => {
+      const frame = document.createElement('iframe');
+      frame.srcdoc = '<label>Name <input /></label>';
+      document.getElementsByClassName('deftform')[index].appendChild(frame);
+    };`,
+  }));
+  await page.goto(base, {waitUntil:'domcontentloaded'});
   assert.match(await page.locator('h1').innerText(), /3D Printing Business/);
   assert.equal(await page.locator('.sw5-platform-link').count(),0,'course homepage platform link removed');
   const productImage = page.locator('img[src*="device-products-bb4ace55.webp"]').first();
@@ -19,22 +27,27 @@ try {
   await page.setViewportSize({width:390,height:844});
   assert.equal(await page.locator('.mobile-enroll-bar.is-visible').count(),0,'no duplicate CTA before scrolling');
   await page.locator('.sw5-hero-action button').click();
-  await page.getByRole('dialog', {name:/start your 3d printing journey/i}).waitFor({state:'visible'});
-  assert.ok(await page.getByRole('dialog', {name:/start your 3d printing journey/i}).isVisible());
-  assert.equal(await page.locator('.enroll-dialog input').count(),3);
-  assert.match(await page.locator('.enroll-dialog .pay-gold').innerText(),/Continue to Razorpay/);
+  await page.getByRole('dialog', {name:/masterclass enrolment form/i}).waitFor({state:'visible'});
+  assert.ok(await page.getByRole('dialog', {name:/masterclass enrolment form/i}).isVisible());
+  const embed = page.locator('.enroll-dialog iframe[title="Masterclass enquiry form"]');
+  await embed.waitFor({state:'visible'});
+  assert.equal(await embed.count(), 1);
+  assert.equal(await page.locator('.enroll-dialog form').count(), 0, 'no separate checkout form in popup');
+  assert.doesNotMatch(await page.locator('.enroll-dialog').innerText(), /Razorpay/);
   await page.setViewportSize({width:320,height:844});
   assert.ok(await page.locator('.enroll-dialog').evaluate((element) => element.getBoundingClientRect().width <= innerWidth - 12),'popup fits a narrow phone');
   await page.setViewportSize({width:390,height:844});
   assert.equal(await page.locator('.sw5-offer-price').count(),0);
   assert.equal(await page.locator('a[href="#pricing"]').count(),0);
-  await page.getByRole('button', {name:'Close enrolment form'}).click();
+  await page.keyboard.press('Escape');
+  await embed.waitFor({state:'detached'});
+  assert.ok(await page.locator('.sw5-hero-action button').evaluate(button => document.activeElement === button), 'focus returns to the CTA');
   await page.locator('#opportunities').evaluate((element) => element.scrollIntoView({block:'start'}));
   await page.locator('.mobile-enroll-bar.is-visible').waitFor({state:'visible'});
   assert.ok(await page.locator('.mobile-enroll-bar.is-visible').isVisible(),'sticky enrollment action after hero');
   await page.locator('.mobile-enroll-bar button').click();
-  await page.getByRole('dialog', {name:/start your 3d printing journey/i}).waitFor({state:'visible'});
-  assert.ok(await page.getByRole('dialog', {name:/start your 3d printing journey/i}).isVisible());
+  await page.getByRole('dialog', {name:/masterclass enrolment form/i}).waitFor({state:'visible'});
+  assert.ok(await page.getByRole('dialog', {name:/masterclass enrolment form/i}).isVisible());
   await page.getByRole('button', {name:'Close enrolment form'}).click();
   await page.locator('#founder-story button').click();
   assert.ok(await page.locator('dialog').isVisible());
@@ -60,8 +73,8 @@ try {
   }
   await page.setViewportSize({width:390,height:844});
   await page.locator('.hp-hero .hp-btn:not(.outline)').click();
-  await page.getByRole('dialog', {name:/start your 3d printing journey/i}).waitFor({state:'visible'});
-  assert.ok(await page.getByRole('dialog', {name:/start your 3d printing journey/i}).isVisible());
+  await page.getByRole('dialog', {name:/masterclass enrolment form/i}).waitFor({state:'visible'});
+  assert.ok(await page.getByRole('dialog', {name:/masterclass enrolment form/i}).isVisible());
   await page.getByRole('button', {name:'Close enrolment form'}).click();
   await page.locator('.hp-hero .hp-btn.outline').click();
   assert.equal(new URL(page.url()).pathname,'/future-prod','Explore Programs stays on the overview');
@@ -76,8 +89,8 @@ try {
     await page.setViewportSize({width:390,height:844});
     await page.locator('.hp-subhero-copy .hp-btn:not(.outline)').click();
     assert.equal(new URL(page.url()).pathname,path,`enrollment stayed on ${path}`);
-    await page.getByRole('dialog', {name:/start your 3d printing journey/i}).waitFor({state:'visible'});
-    assert.ok(await page.getByRole('dialog', {name:/start your 3d printing journey/i}).isVisible(),`direct popup at ${path}`);
+    await page.getByRole('dialog', {name:/masterclass enrolment form/i}).waitFor({state:'visible'});
+    assert.ok(await page.getByRole('dialog', {name:/masterclass enrolment form/i}).isVisible(),`direct popup at ${path}`);
     await page.getByRole('button', {name:'Close enrolment form'}).click();
   }
   await page.goto(base+'/payment');

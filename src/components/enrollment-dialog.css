@@ -1,46 +1,37 @@
-.enroll-overlay {
+.enroll-dialog {
   position: fixed;
   inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 20px;
+  width: min(calc(100% - 16px), 560px);
+  max-width: none;
+  max-height: min(calc(100dvh - 16px), 760px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d9c69a;
+  border-radius: 18px;
+  background: #fffdf8;
+  color: #211e17;
+  box-shadow: 0 28px 90px #0009;
+}
+
+.enroll-dialog::backdrop {
   background: #090806d9;
   backdrop-filter: blur(9px);
 }
 
-.enroll-dialog.pay-shell {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  width: min(100%, 850px);
-  min-height: 0;
-  max-height: min(92dvh, 760px);
-  overflow-y: auto;
-  padding: 0;
-  border: 1px solid #d9c69a;
-  border-radius: 24px;
-  background: #fffdf8;
-  color: #211e17;
-  box-shadow: 0 28px 90px #0009;
-  scrollbar-color: #bda977 transparent;
-  scrollbar-width: thin;
-}
+.enroll-dialog-content { padding: 8px 16px 16px; }
 
 .enroll-close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  z-index: 1;
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
+  margin-inline-start: auto;
   border: 1px solid #e7dfcc;
   border-radius: 50%;
   background: #fffdf8;
   color: #473c29;
-  font: inherit;
   font-size: 24px;
   line-height: 1;
   cursor: pointer;
@@ -48,117 +39,5 @@
 
 .enroll-close:hover { background: #f5edda; }
 .enroll-close:focus-visible { outline: 3px solid #b7872d; outline-offset: 3px; }
-
-.enroll-story {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 34px 34px 30px;
-  background: #211e17;
-  color: #fffaf0;
-}
-
-.enroll-brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  line-height: 1.3;
-}
-
-.enroll-brand strong { color: #ebc76e; }
-.enroll-mark {
-  display: grid;
-  place-items: center;
-  width: 43px;
-  height: 43px;
-  flex: none;
-  border: 1px solid #d6b360;
-  border-radius: 11px;
-  background: #d3a044;
-  color: #211e17;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -.08em;
-}
-
-.enroll-story-main { margin: auto 0; padding: 45px 0 35px; }
-.enroll-eyebrow, .enroll-step {
-  display: block;
-  color: #e8c578;
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: .16em;
-}
-
-.enroll-dialog h2 {
-  max-width: 340px;
-  margin: 16px 0;
-  color: #fffaf0;
-  font-size: clamp(31px, 4vw, 41px);
-  font-weight: 700;
-  letter-spacing: -.045em;
-  line-height: 1.13;
-}
-
-.enroll-story-main p {
-  max-width: 310px;
-  margin: 0;
-  color: #d6cbb6;
-  font-size: 14px;
-  line-height: 1.65;
-}
-
-.enroll-story-facts { display: grid; gap: 9px; padding-top: 20px; border-top: 1px solid #ffffff2b; }
-.enroll-story-facts span { position: relative; padding-left: 19px; font-size: 13px; font-weight: 600; }
-.enroll-story-facts span::before { content: ''; position: absolute; top: .55em; left: 1px; width: 7px; height: 7px; border-radius: 50%; background: #e8c578; }
-.enroll-story-foot { margin: 24px 0 0; color: #9c907c; font-size: 11px; line-height: 1.5; }
-
-.enroll-content { min-width: 0; padding: 55px 38px 28px; }
-.enroll-step { color: #9b702a; }
-.enroll-content h3 { margin: 8px 0 3px; font-size: 28px; font-weight: 750; letter-spacing: -.04em; line-height: 1.2; }
+.enroll-dialog .deftform iframe { display: block; max-width: 100%; }
 .enroll-intro { margin: 0; color: #70685b; font-size: 13px; line-height: 1.55; }
-.enroll-deftform { margin-top: 16px; }
-.enroll-deftform .deftform { width: 100%; }
-.enroll-deftform .deftform iframe { max-width: 100%; }
-.enroll-or { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid #e7dfcc; color: #9b702a; font-size: 11px; font-weight: 750; letter-spacing: .14em; text-align: center; text-transform: uppercase; }
-.enroll-form .pay-form { margin-top: 18px; gap: 13px; }
-.enroll-form .pay-form label { gap: 5px; font-size: 12px; }
-.enroll-form .pay-form input { height: 48px; border-radius: 9px; background: #fff; font-size: 16px; }
-.enroll-form .pay-form input::placeholder { color: #a09a8d; }
-.enroll-form .pay-gold { min-height: 51px; margin-top: 3px; border-radius: 9px; background: #d3a044; box-shadow: none; }
-.enroll-form .pay-gold:not(:disabled):after { display: none; }
-.enroll-form .pay-gold:not(:disabled):hover { background: #e0b45e; box-shadow: none; }
-.enroll-form .pay-gold:disabled { opacity: .6; }
-.enroll-form .pay-notice { margin-top: 15px; }
-.enroll-form .pay-status { margin-top: 12px; }
-.enroll-form .pay-fine { margin-top: 14px; line-height: 1.5; }
-.enroll-form .legal-links { margin-top: 12px; gap: 5px 13px; }
-
-@media (max-width: 680px) {
-  .enroll-overlay { padding: 8px; }
-  .enroll-dialog.pay-shell { display: block; width: min(100%, 510px); max-height: calc(100dvh - 16px); border-radius: 18px; overscroll-behavior: contain; }
-  .enroll-close { top: 14px; right: 14px; width: 38px; height: 38px; }
-  .enroll-story { padding: 18px 22px 19px; }
-  .enroll-brand { font-size: 9px; }
-  .enroll-mark { width: 36px; height: 36px; border-radius: 9px; font-size: 17px; }
-  .enroll-story-main { padding: 17px 0 0; }
-  .enroll-eyebrow { font-size: 9px; }
-  .enroll-dialog h2 { max-width: 330px; margin: 6px 0 0; font-size: clamp(23px, 6.7vw, 29px); line-height: 1.14; }
-  .enroll-story-main p, .enroll-story-facts, .enroll-story-foot { display: none; }
-  .enroll-content { padding: 22px 22px 19px; }
-  .enroll-content h3 { margin-top: 5px; font-size: 22px; }
-  .enroll-intro { font-size: 12px; }
-  .enroll-form .pay-form { margin-top: 15px; gap: 10px; }
-  .enroll-form .pay-form input { height: 46px; }
-  .enroll-form .pay-gold { min-height: 48px; }
-  .enroll-form .pay-notice { margin-top: 12px; }
-  .enroll-form .pay-fine { margin-top: 11px; }
-  .enroll-form .legal-links { margin-top: 10px; }
-}
-
-@media (max-height: 700px) {
-  .enroll-overlay { align-items: start; }
-}

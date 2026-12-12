@@ -12,7 +12,7 @@ import { JourneySection } from './JourneySection';
 import { AudienceSection } from './AudienceSection';
 import { DarkShowcaseSection } from './DarkShowcaseSection';
 
-export function HomePage({ paymentMode }: { paymentMode: 'test' | 'live' | null }) {
+export function HomePage() {
   const [activeStage, setActiveStage] = useState(0);
   const [activeAudience, setActiveAudience] = useState(0);
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
@@ -123,7 +123,7 @@ export function HomePage({ paymentMode }: { paymentMode: 'test' | 'live' | null 
       <DarkShowcaseSection />
       <DevicesAndFooterSection />
       <MobileEnrollBar visible={stickyVisible && !enrollmentOpen} onClick={openEnrollment} />
-      <EnrollmentDialog open={enrollmentOpen} onClose={closeEnrollment} mode={paymentMode} />
+      <EnrollmentDialog open={enrollmentOpen} onClose={closeEnrollment} />
     </main>
   );
 }

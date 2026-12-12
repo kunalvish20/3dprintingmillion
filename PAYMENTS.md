@@ -3,8 +3,8 @@
 ## Local preview
 
 1. Install Node 22, run `npm ci`, copy `.env.example` to `.env.local` and run `npm run dev`.
-2. Landing: http://localhost:3000/ — enrolment buttons open a form for name, Indian mobile number and email, then Razorpay checkout. The learning platform at /future-prod uses the same popup for its call-to-action buttons.
-3. Payment: http://localhost:3000/payment — direct checkout fallback with the same form. The site does not display the course price; Razorpay shows the payable amount before a student confirms payment.
+2. Landing: http://localhost:3000/ — enrolment buttons open the Deftform popup. The learning platform at /future-prod uses the same popup for its call-to-action buttons.
+3. Payment: http://localhost:3000/payment — a separate page with the Razorpay checkout form. The site does not display the course price; Razorpay shows the payable amount before a student confirms payment.
 4. Preview confirmation: http://localhost:3000/thank-you?preview=1 — no keys required, explicitly labeled preview, no Purchase event.
 5. Actual confirmation: http://localhost:3000/thank-you — success only with a verified server-issued signed receipt cookie.
 

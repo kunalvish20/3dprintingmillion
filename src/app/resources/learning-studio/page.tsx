@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { JsonLd } from '@/components/JsonLd';
 import { SubpageTemplate } from '@/components/homepage/SubpageTemplate';
 import { SUBPAGES } from '@/config/subpages';
-import { config } from '@/lib/razorpay';
 import { buildPageMetadata, getSubpageSchemas } from '@/lib/seo';
 
 const page = SUBPAGES['resources/learning-studio'];
@@ -17,12 +16,10 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function LearningStudioPage() {
-  let paymentMode: 'test' | 'live' | null = null;
-  try { paymentMode = config().mode; } catch {}
   return (
     <>
       <JsonLd data={getSubpageSchemas(page)} />
-      <SubpageTemplate page={page} paymentMode={paymentMode} />
+      <SubpageTemplate page={page} />
     </>
   );
 }

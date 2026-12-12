@@ -12,7 +12,7 @@ import { SiteFooter } from './SiteFooter';
 import { SiteNavbar } from './SiteNavbar';
 import './homepage.css';
 
-export function SubpageTemplate({ page, paymentMode }: { page: SubpageConfig; paymentMode: 'test' | 'live' | null }) {
+export function SubpageTemplate({ page }: { page: SubpageConfig }) {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const stickyVisible = useStickyEnrollment(rootRef, '.hp-subhero-copy .hp-btn:not(.outline)');
@@ -166,7 +166,7 @@ export function SubpageTemplate({ page, paymentMode }: { page: SubpageConfig; pa
 
       <SiteFooter backToTopHref="#subpage-top" />
       <MobileEnrollBar visible={stickyVisible && !enrollmentOpen} onClick={openEnrollment} />
-      <EnrollmentDialog open={enrollmentOpen} onClose={closeEnrollment} mode={paymentMode} />
+      <EnrollmentDialog open={enrollmentOpen} onClose={closeEnrollment} />
     </div>
   );
 }
