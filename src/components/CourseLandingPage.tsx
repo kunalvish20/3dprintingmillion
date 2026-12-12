@@ -8,12 +8,14 @@ import Link from 'next/link';
 import { course, INTRO_VIDEO_URL } from '@/config/program';
 import { FACEBOOK_DISCLAIMER } from '@/config/brand';
 import { EnrollmentDialog } from './EnrollmentDialog';
+import { MobileEnrollBar } from './MobileEnrollBar';
+import { useStickyEnrollment } from './useStickyEnrollment';
 import { LegalLinks } from './LegalLinks';
 import { trackInitiateCheckout } from './MetaPixel';
 import './workshop.css';
 
-const Cta = ({ children }: { children: string }) => (
-  <button className="sw5-btn" type="button" data-enroll>{children}<span aria-hidden="true" className="sw5-arrow">↗</span></button>
+const Cta = () => (
+  <button className="sw5-btn" type="button" data-enroll>Start Your 3D Printing Business<span aria-hidden="true" className="sw5-arrow">↗</span></button>
 );
 
 const paths = [
@@ -46,17 +48,18 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
   const headlineWords = course.hero.headline.split(' ');
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
   const closeEnrollment = useCallback(() => setEnrollmentOpen(false), []);
+  const openEnrollment = useCallback(() => { trackInitiateCheckout(); setEnrollmentOpen(true); }, []);
   const onEnrolClick = (event: MouseEvent<HTMLDivElement>) => {
     if ((event.target as Element).closest('[data-enroll]')) {
       event.preventDefault();
-      trackInitiateCheckout();
-      setEnrollmentOpen(true);
+      openEnrollment();
     }
   };
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const modalRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const stickyVisible = useStickyEnrollment(rootRef, '.sw5-hero-action button');
   useEffect(() => {
     const root = rootRef.current;
     if (!root || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -79,8 +82,8 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
       {/* Section 01: Announcement Bar */}
       <div className="sw5-bar">
         <i aria-hidden="true" />
-        <span>{course.brand}</span>
-        <span> | 6 Live Sessions | Start From Home</span><Link href="/future-prod" className="sw5-platform-link">Explore platform ↗</Link>
+        <span className="sw5-bar-brand">{course.brand}</span>
+        <span className="sw5-bar-promise">6 Live Sessions &bull; Start From Home</span>
       </div>
 
       <main id="main-content">
@@ -105,8 +108,9 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
               {INTRO_VIDEO_URL ? <video controls playsInline preload="metadata" poster="/images/hero-course.webp" src={INTRO_VIDEO_URL}/> : <><Image src="/images/hero-course.webp" alt="3D printing and product design workstation" fill sizes="(max-width: 860px) 100vw, 780px" priority/><div className="sw5-intro-label"><span>THE LIVE MASTERCLASS</span><b>Learn. Create. Build.</b></div></>}
             </div>
 
-            <div>
-              <Cta>{course.hero.cta}</Cta>
+            <div className="sw5-hero-action">
+              <Cta />
+              <p className="sw5-hero-proof">6 live sessions &bull; Recordings included &bull; Beginner friendly</p>
             </div>
 
             <div className="sw5-rate">
@@ -191,7 +195,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
             </div>
 
             <div className="sw5-cta">
-              <Cta>{course.opportunities.cta}</Cta>
+              <Cta />
             </div>
           </div>
         </section>
@@ -229,7 +233,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
             </div>
 
             <div className="sw5-cta">
-              <Cta>{course.hero.cta}</Cta>
+              <Cta />
             </div>
             <p className="sw5-fine">{course.transformation.disclaimer}</p>
           </div>
@@ -243,7 +247,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
               {course.pillars.items.map(([title, desc], index) => <div className="sw5-pillar" key={title}><span className="sw5-step-dot">{index+1}</span><article className="sw5-fc"><LineIcon index={index}/><small>STEP 0{index+1}</small><h3>{title}</h3><p>{desc}</p></article></div>)}
             </div>
             <div className="sw5-tac"><h3 className="sw5-gold">{course.practical.heading}</h3><p>{course.practical.description}</p></div>
-            <div className="sw5-cta"><Cta>{course.experience.cta}</Cta></div>
+            <div className="sw5-cta"><Cta /></div>
           </div>
         </section>
 
@@ -290,7 +294,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
               {course.whyNow.items.map(([num,title,desc,before,after],index)=><article className="sw5-fc sw5-why-card" key={num}><div className="sw5-reason-head"><LineIcon index={[0,11,12,13][index]}/><div><small>REASON {num}</small><h3>{title}</h3></div></div><p>{desc}</p>{before ? <div className="sw5-compare"><div><small>BEFORE</small><s>{before}</s></div><span aria-hidden="true">→</span><div><small>NOW</small><strong>{after}</strong></div></div> : <><div className="sw5-categories">{course.whyNow.categories.map(category=><span key={category}>{category}</span>)}</div><b className="sw5-demand">The demand is already here. You just need to innovate.</b></>}</article>)}
             </div>
             <div className="sw5-why-summary"><div>{['Affordable tech','AI design','Huge demand','Ready infrastructure'].map((item,index)=><span key={item}>{index>0 && <i>+</i>}<b>{item}</b></span>)}</div><strong>All four have <em>never lined up like this</em> before.</strong></div>
-            <div className="sw5-cta"><Cta>{course.hero.cta}</Cta></div>
+            <div className="sw5-cta"><Cta /></div>
           </div>
         </section>
 
@@ -298,7 +302,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
           <h2 className="sw5-h2">{course.masterclass.heading}</h2><p className="sw5-sub">{course.masterclass.description}</p>
           <div className="sw5-live-panel"><div><span className="sw5-live-tag">● LIVE MASTERCLASS</span><h3>6 Live Sessions. <span className="sw5-gold">Everything, Step by Step.</span></h3><p>Learn directly from us in 6 live sessions of up to 1 hour each. From choosing your machine to scaling your business, we cover the entire journey.</p></div><div className="sw5-live-stats">{[['6','Live sessions'],['~1 hr','Per session'],['+','Extra doubt-solving classes']].map(([value,label])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></div>
           <div className="sw5-benefits">{course.masterclass.items.map(([title,desc],index)=><article key={title}><LineIcon index={index+5}/><div><h3>{title}</h3><p>{desc}</p></div></article>)}</div>
-          <div className="sw5-cta"><Cta>Reserve My Seat</Cta></div>
+          <div className="sw5-cta"><Cta /></div>
         </div></section>
 
         {/* Section 12: Beginner Friendly (Dark, Image Left) */}
@@ -316,7 +320,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
                 ))}
               </ul>
               <div className="sw5-cta l">
-                <Cta>{course.beginner.cta}</Cta>
+                <Cta />
               </div>
             </div>
 
@@ -348,7 +352,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
             </div>
 
             <div className="sw5-cta">
-              <Cta>{course.beginner.cta}</Cta>
+              <Cta />
             </div>
           </div>
         </section>
@@ -356,7 +360,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
         <section className="sw5-sec sw5-dark sw5-c sw5-notfor" id="not-for"><div className="sw5-w">
           <span className="sw5-warning-tag">READ THIS BEFORE YOU JOIN</span><h2 className="sw5-h2">This Is <span>NOT</span> For You If…</h2><p className="sw5-sub">We&apos;d rather be honest now than waste your time later.</p>
           <div className="sw5-not-grid">{course.notFor.items.map(([title,desc])=><article key={title}><div><i aria-hidden="true">×</i><small>NOT FOR YOU</small></div><h3>“{title}”</h3><p>{desc}</p></article>)}</div>
-          <div className="sw5-not-cta"><h3>But if you&apos;re ready to <span className="sw5-gold">learn, put in the work and take action,</span> this masterclass is built for you.</h3><Cta>I&apos;m Ready, Count Me In</Cta></div>
+          <div className="sw5-not-cta"><h3>But if you&apos;re ready to <span className="sw5-gold">learn, put in the work and take action,</span> this masterclass is built for you.</h3><Cta /></div>
         </div></section>
 
         {/* Section 14: Home Business Objection Handling (Cream) */}
@@ -375,7 +379,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
                 <strong>{course.home.emphasis}</strong>
               </div>
               <div className="sw5-cta l">
-                <Cta>{course.home.cta}</Cta>
+                <Cta />
               </div>
             </div>
 
@@ -404,7 +408,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
               </ul>
 
               <div className="sw5-cta l">
-                <Cta>{course.final.cta}</Cta>
+                <Cta />
               </div>
             </div>
 
@@ -462,7 +466,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
             </div>
 
             <div className="sw5-cta">
-              <Cta>{course.home.cta}</Cta>
+              <Cta />
             </div>
           </div>
         </section>
@@ -497,7 +501,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
             </div>
 
             <div className="sw5-cta">
-              <Cta>{course.hero.cta}</Cta>
+              <Cta />
             </div>
           </div>
         </section>
@@ -505,7 +509,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
         <section className="sw5-sec sw5-dark sw5-bonuses" id="bonuses"><div className="sw5-w">
           <div className="sw5-c"><span className="sw5-bonus-eyebrow">{course.bonuses.eyebrow}</span><h2 className="sw5-h2">{course.bonuses.heading} <span className="sw5-gold">{course.bonuses.headingAccent}</span></h2><p className="sw5-sub">Including over <strong>₹45,000</strong> in discounts and giveaway value</p></div>
           <div className="sw5-bento">{course.bonuses.items.map(([label,title,desc],index)=><article className={`sw5-bento-card bonus-${index+1}`} key={label}><div className="bonus-copy"><div className="sw5-bonus-top"><span className="sw5-bonus-tag">{label}</span><span className="sw5-bonus-free">{index===4?'FREE ENTRY':'FREE'}</span></div>{index===3 && <strong className="bonus-big sw5-gold">1 Lakh+</strong>}<h3>{index===3?'Ready-to-Print 3D Files':title}</h3><p>{desc}</p>{index===0 && <div className="bonus-pills"><span>100+ pages</span><span>Step-by-step</span><span>Real examples</span></div>}{index===3 && <div className="bonus-pills">{['Home décor','Gifts','Toys','Office','Functional'].map(x=><span key={x}>{x}</span>)}</div>}{index===4 && <div className="bonus-value"><div><small>ESTIMATED MARKET VALUE</small><b>₹30,000+</b></div><div><small>WINNERS</small><b>1 Lucky Winner</b></div></div>}</div><BonusArt index={index}/></article>)}</div>
-          <div className="sw5-cta"><Cta>Claim My 5 Free Bonuses</Cta></div><p className="sw5-fine">Discounts are subject to coupon terms and eligibility. Giveaway value is an estimate, not a guaranteed benefit. Bambu Lab is not affiliated with this course. Giveaway terms apply.</p>
+          <div className="sw5-cta"><Cta /></div><p className="sw5-fine">Discounts are subject to coupon terms and eligibility. Giveaway value is an estimate, not a guaranteed benefit. Bambu Lab is not affiliated with this course. Giveaway terms apply.</p>
         </div></section>
 
         {/* Section 10: Course Pricing Section */}
@@ -546,7 +550,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
                   ))}
                 </ul>
 
-                <Cta>{course.pricing.cta}</Cta>
+                <Cta />
               </div>
             </div>
 
@@ -569,7 +573,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
               ))}
             </div>
             <div className="sw5-cta">
-              <Cta>{course.final.cta}</Cta>
+              <Cta />
             </div>
           </div>
         </section>
@@ -579,7 +583,7 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
           <div className="sw5-w">
             <h2 className="sw5-h2">{course.final.close}</h2>
             <div className="sw5-cta">
-              <Cta>{course.final.cta}</Cta>
+              <Cta />
             </div>
             <div className="sw5-ed">
               <span>{course.brand}</span>
@@ -594,14 +598,14 @@ export function CourseLandingPage({ paymentMode }: { paymentMode: 'test' | 'live
       <footer className="sw5-ft">
         <p>{course.transformation.disclaimer}</p>
         <p className="facebook-disclaimer">{FACEBOOK_DISCLAIMER}</p><LegalLinks />
-        <nav aria-label="Footer navigation"><Link href="/future-prod">Explore our learning platform</Link><Link href="/programs/learning-journey">Learning journey</Link><Link href="/resources/material-guide">Material guide</Link><button type="button" data-enroll>Enrolment</button></nav><p>© 2026 {course.brand}. All rights reserved.</p>
+        <nav aria-label="Footer navigation"><Link href="/future-prod">Explore our learning platform</Link><Link href="/programs/learning-journey">Learning journey</Link><Link href="/resources/material-guide">Material guide</Link><button type="button" data-enroll>Start Your 3D Printing Business</button></nav><p>© 2026 {course.brand}. All rights reserved.</p>
       </footer>
 
       <dialog ref={modalRef} className="sw5-native-dialog" aria-labelledby="founder-video-title" onClose={()=>{setVideoModalOpen(false);triggerRef.current?.focus();}} onClick={event=>{if(event.target===event.currentTarget)setVideoModalOpen(false);}}>
         <div className="sw5-modal-head"><b id="founder-video-title">{course.founderStory.cta}</b><button type="button" className="sw5-modal-close" aria-label="Close video modal" onClick={()=>setVideoModalOpen(false)}>×</button></div>
         <div className="sw5-modal-player">{videoModalOpen && course.founderStory.videoUrl ? <video src={course.founderStory.videoUrl} controls autoPlay playsInline/> : <div className="sw5-modal-empty"><Image src={course.founderStory.image} alt={course.founderStory.imageAlt} width={720} height={480}/><small>Factory journey video will be available once it is connected.</small></div>}</div>
       </dialog>
-      <div className="sw5-mobile-cta"><Cta>Reserve My Seat</Cta></div>
+      <MobileEnrollBar visible={stickyVisible && !enrollmentOpen && !videoModalOpen} onClick={openEnrollment} label="Start Your 3D Printing Business" />
       <EnrollmentDialog open={enrollmentOpen} onClose={closeEnrollment} mode={paymentMode} />
     </div>
   );

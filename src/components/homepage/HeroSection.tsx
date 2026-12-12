@@ -40,9 +40,9 @@ export function HeroSection({ onSelectStage }: HeroSectionProps) {
           </span>
           <h1>
             Turn Your Ideas Into <strong>Reality.</strong>
-            <br />
+            <br />{' '}
             <strong>Master 3D Printing.</strong> Create Real Products.
-            <br />
+            <br />{' '}
             <strong>Build Your Own Business.</strong>
           </h1>
           <p>
@@ -54,9 +54,10 @@ export function HeroSection({ onSelectStage }: HeroSectionProps) {
               Explore Programs
             </a>
             <Link className="hp-btn" href="/">
-              Join Workshop →
+              Join the Live Course →
             </Link>
           </div>
+          <p className="hp-hero-proof">6 live sessions &bull; Recordings included &bull; Beginner friendly</p>
         </div>
 
         <div className="hp-hero-world hp-shell">

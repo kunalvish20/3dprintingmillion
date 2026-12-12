@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { EnrollmentDialog } from '../EnrollmentDialog';
+import { MobileEnrollBar } from '../MobileEnrollBar';
+import { useStickyEnrollment } from '../useStickyEnrollment';
 import { trackInitiateCheckout } from '../MetaPixel';
 import './homepage.css';
 import { HeroSection } from './HeroSection';
@@ -15,14 +17,15 @@ export function HomePage({ paymentMode }: { paymentMode: 'test' | 'live' | null 
   const [activeAudience, setActiveAudience] = useState(0);
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
   const closeEnrollment = useCallback(() => setEnrollmentOpen(false), []);
+  const openEnrollment = useCallback(() => { trackInitiateCheckout(); setEnrollmentOpen(true); }, []);
   const homepageRef = useRef<HTMLElement>(null);
+  const stickyVisible = useStickyEnrollment(homepageRef, '.hp-hero-copy .hp-btn:not(.outline)');
   const onCtaClick = (event: MouseEvent<HTMLElement>) => {
     const target = event.target instanceof Element ? event.target : null;
     const link = target?.closest<HTMLAnchorElement>('a');
-    if (link && (link.getAttribute('href') === '/' || link.matches('.hp-btn, .hp-stage-cta, .hp-footer-cta, .hp-workshop'))) {
+    if (link?.getAttribute('href') === '/' && link.matches('.hp-btn, .hp-stage-cta, .hp-footer-cta')) {
       event.preventDefault();
-      trackInitiateCheckout();
-      setEnrollmentOpen(true);
+      openEnrollment();
     }
   };
 
@@ -119,6 +122,7 @@ export function HomePage({ paymentMode }: { paymentMode: 'test' | 'live' | null 
       <AudienceSection activeAudience={activeAudience} onSelectAudience={setActiveAudience} />
       <DarkShowcaseSection />
       <DevicesAndFooterSection />
+      <MobileEnrollBar visible={stickyVisible && !enrollmentOpen} onClick={openEnrollment} />
       <EnrollmentDialog open={enrollmentOpen} onClose={closeEnrollment} mode={paymentMode} />
     </main>
   );

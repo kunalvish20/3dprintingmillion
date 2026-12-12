@@ -2,18 +2,35 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useCallback, useRef, useState, type MouseEvent } from 'react';
+import { EnrollmentDialog } from '@/components/EnrollmentDialog';
+import { MobileEnrollBar } from '@/components/MobileEnrollBar';
+import { useStickyEnrollment } from '@/components/useStickyEnrollment';
+import { trackInitiateCheckout } from '@/components/MetaPixel';
 import { SUBPAGES, type SubpageConfig } from '@/config/subpages';
 import { SiteFooter } from './SiteFooter';
 import { SiteNavbar } from './SiteNavbar';
 import './homepage.css';
 
-export function SubpageTemplate({ page }: { page: SubpageConfig }) {
+export function SubpageTemplate({ page, paymentMode }: { page: SubpageConfig; paymentMode: 'test' | 'live' | null }) {
+  const [enrollmentOpen, setEnrollmentOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const stickyVisible = useStickyEnrollment(rootRef, '.hp-subhero-copy .hp-btn:not(.outline)');
+  const openEnrollment = useCallback(() => { trackInitiateCheckout(); setEnrollmentOpen(true); }, []);
+  const closeEnrollment = useCallback(() => setEnrollmentOpen(false), []);
+  const onJoinClick = (event: MouseEvent<HTMLDivElement>) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a');
+    if (link?.getAttribute('href') === '/' && link.matches('.hp-btn, .hp-footer-cta')) {
+      event.preventDefault();
+      openEnrollment();
+    }
+  };
   const relatedPages = page.relatedHrefs
     .map((href) => Object.values(SUBPAGES).find((p) => p.href === href))
     .filter((p): p is SubpageConfig => Boolean(p));
 
   return (
-    <div className="hp" id="subpage-top">
+    <div className="hp" id="subpage-top" ref={rootRef} onClickCapture={onJoinClick}>
       {/* Shared Floating Pill Header */}
       <SiteNavbar currentPath={page.href} />
 
@@ -33,13 +50,14 @@ export function SubpageTemplate({ page }: { page: SubpageConfig }) {
             </h1>
             <p>{page.subtitle}</p>
             <div className="hp-actions">
-              <Link className="hp-btn" href="/">
+              <button type="button" className="hp-btn" onClick={openEnrollment}>
                 Join the Workshop
-              </Link>
+              </button>
               <Link className="hp-btn outline" href="/future-prod">
                 Back to Overview
               </Link>
             </div>
+            <p className="hp-subhero-proof">6 live sessions &bull; Recordings included &bull; Beginner friendly</p>
 
             <dl className="hp-subhero-stats">
               {page.highlights.map((item) => (
@@ -147,6 +165,8 @@ export function SubpageTemplate({ page }: { page: SubpageConfig }) {
       </main>
 
       <SiteFooter backToTopHref="#subpage-top" />
+      <MobileEnrollBar visible={stickyVisible && !enrollmentOpen} onClick={openEnrollment} />
+      <EnrollmentDialog open={enrollmentOpen} onClose={closeEnrollment} mode={paymentMode} />
     </div>
   );
 }

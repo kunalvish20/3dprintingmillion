@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 import { JsonLd } from '@/components/JsonLd';
 import { SubpageTemplate } from '@/components/homepage/SubpageTemplate';
 import { SUBPAGES } from '@/config/subpages';
+import { config } from '@/lib/razorpay';
 import { buildPageMetadata, getSubpageSchemas } from '@/lib/seo';
 
 const page = SUBPAGES['resources/material-guide'];
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = buildPageMetadata({
   title: `${page.eyebrow} | 3D Printing Millionaire`,
@@ -14,10 +17,12 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function MaterialGuidePage() {
+  let paymentMode: 'test' | 'live' | null = null;
+  try { paymentMode = config().mode; } catch {}
   return (
     <>
       <JsonLd data={getSubpageSchemas(page)} />
-      <SubpageTemplate page={page} />
+      <SubpageTemplate page={page} paymentMode={paymentMode} />
     </>
   );
 }

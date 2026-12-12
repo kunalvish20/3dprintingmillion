@@ -1919,3 +1919,26 @@
 .sw5-not-grid p{color:#d1c6b1}
 .sw5-not-cta{background:linear-gradient(110deg,#e5b64e24,#e5b64e0a);border-color:#d2b15b65}
 .sw5-ft .legal-links{display:flex;justify-content:center;gap:8px 20px;flex-wrap:wrap;margin:18px auto}
+
+/* Mobile enrollment: show the first action before media and avoid duplicate fixed CTAs. */
+.sw5-hero-proof{font-size:12px;line-height:1.5;color:#d7c9ab;margin:10px auto 0!important}
+.sw5-bar-brand::after{content:'  |  ';color:#a78b55}
+@media(max-width:600px){
+  .sw5-bar{padding:8px 12px;font-size:10px;letter-spacing:.07em}
+  .sw5-bar .sw5-bar-brand,.sw5-bar .sw5-platform-link{display:none}
+  .sw5-bar i{width:7px;height:7px;margin-right:7px}
+  .sw5-hero{padding:20px 0 42px}
+  .sw5-hero .sw5-w{display:flex;flex-direction:column;align-items:stretch}
+  .sw5-hero .sw5-logo-wrap{align-self:center;margin-bottom:13px}
+  .sw5-hero .sw5-h1{font-size:clamp(30px,8.5vw,40px);line-height:1.08}
+  .sw5-hero .sw5-h1s{font-size:15px;line-height:1.45;margin:12px auto 0!important}
+  .sw5-hero-action{order:1;margin-top:21px}
+  .sw5-hero-action .sw5-btn{width:100%;min-height:54px;padding:13px 16px;font-size:16px}
+  .sw5-hero-proof{font-size:11px;line-height:1.45;margin-top:9px!important}
+  .sw5-hero .sw5-intro{order:2;width:100%;min-width:0;margin:24px auto 0;aspect-ratio:16/10}
+  .sw5-hero .sw5-rate{order:3;margin-top:22px}
+  .sw5-hero .sw5-att-line{order:4}
+  .sw5-sec{padding:48px 0}
+  .sw5-h2{font-size:clamp(28px,8vw,36px)}
+  .sw5-sub{font-size:15px;line-height:1.55}
+}

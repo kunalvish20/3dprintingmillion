@@ -41,6 +41,7 @@ export function CheckoutForm({ configured, mode }: { configured: boolean; mode: 
   const [checking, setChecking] = useState(configured);
   const [message, setMessage] = useState('');
   const [pending, setPending] = useState(false);
+  const [attempted, setAttempted] = useState(false);
   const lock = useRef(false);
 
   const go = useCallback((result: OrderResult) => {
@@ -82,6 +83,7 @@ export function CheckoutForm({ configured, mode }: { configured: boolean; mode: 
     try {
       await loadSdk();
       const order = await post('order', details);
+      setAttempted(true);
       if (go(order)) return;
       if (!order.key || !order.orderId || !order.amount || !order.currency || !window.Razorpay) throw new Error('Invalid checkout response.');
       let verifying = false;
@@ -119,10 +121,10 @@ export function CheckoutForm({ configured, mode }: { configured: boolean; mode: 
       <label>Full name<input name="name" placeholder="Your full name" autoComplete="name" required minLength={2} maxLength={100} /></label>
       <label>Mobile number<input name="contact" type="tel" placeholder="9876543210" autoComplete="tel" inputMode="tel" pattern="(?:\+91)?[6-9][0-9]{9}" title="Enter a valid 10 digit Indian mobile number" required maxLength={18} /></label>
       <label>Email address<input name="email" type="email" placeholder="you@example.com" autoComplete="email" required maxLength={150} /></label>
-      <button className="pay-gold" type="submit" disabled={busy || checking || pending || !configured}>{busy ? 'Processing…' : checking ? 'Checking payment…' : 'Continue to secure payment'} <span aria-hidden="true">↗</span></button>
+      <button className="pay-gold" type="submit" disabled={busy || checking || pending || !configured}>{busy ? 'Processing…' : checking ? 'Checking payment…' : 'Continue to Razorpay'} <span aria-hidden="true">↗</span></button>
     </form>
     {message && <p className="pay-notice" role="status">{message}</p>}
-    <button className="pay-status" type="button" disabled={busy || checking || !configured} onClick={async () => { setChecking(true); await check(); setChecking(false); }}>Check payment status</button>
+    {(pending || attempted) && <button className="pay-status" type="button" disabled={busy || checking || !configured} onClick={async () => { setChecking(true); await check(); setChecking(false); }}>Check payment status</button>}
     <p className="pay-fine">Payments are processed by Razorpay. Your payment details are shown in its secure checkout.</p>
     <LegalLinks />
   </>;
