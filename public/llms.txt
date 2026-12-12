@@ -1,0 +1,25 @@
+# 3D Printing Millionaire
+
+> Beginner-friendly live masterclass for starting a 3D printing business from home in India.
+
+## Main pages
+- [Live masterclass](/): Six live sessions of up to one hour each, with separate doubt-solving sessions, recordings, resources, community and WhatsApp support.
+- [Learning platform](/future-prod): Explore 3D printing, CAD, product creation and technology.
+- [Business opportunities](/#opportunities): D2C brand, personalized and corporate gifting, contract manufacturing, prototyping and product development.
+- [Five pillars](/#pillars): Machines and materials, product research, product development, customer acquisition and business scaling.
+- [Masterclass inclusions](/#masterclass): Teaching format and support.
+- [Enrolment and pricing](/#pricing): Current enrolment details; price and checkout are subject to availability.
+
+## Programs
+- [Learning journey](/programs/learning-journey)
+- [Design and CAD](/programs/design-cad)
+- [Print and create](/programs/print-create)
+- [Who it is for](/programs/who-its-for)
+
+## Resources
+- [Tools and technology](/resources/tools-technology)
+- [Material guide](/resources/material-guide)
+- [Learning studio](/resources/learning-studio)
+- [Creator stories](/resources/creator-stories)
+
+Business outcomes depend on investment, execution and demand. No income is guaranteed.

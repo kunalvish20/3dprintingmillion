@@ -1,0 +1,1 @@
+export const BRAND_CONFIG = { name:'3D Printing Millionaire', enrollmentUrl:null as string|null, legalLinks:{privacyPolicyUrl:null as string|null,termsUrl:null as string|null}, contact:null as string|null };
